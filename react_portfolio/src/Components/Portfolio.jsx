@@ -36,11 +36,15 @@ const Portfolio = () => {
   // };
 
   useEffect(() => {
+    const backendUrl = import.meta.env.VITE_BACKEND_URL;
+    if (!backendUrl) return;
+
     axios
-      .get(`${import.meta.env.VITE_BACKEND_URL}/getproject`) 
+      .get(`${backendUrl}/getproject`)
       .then((res) => {
-        console.log("API Response:", res.data); // Debugging: Check response format
-        setProjects(res.data);
+        if (Array.isArray(res.data)) {
+          setProjects(res.data);
+        }
       })
       .catch((err) => console.error("Error fetching data:", err));
   }, []);
@@ -53,7 +57,7 @@ const Portfolio = () => {
 
           <p className="mb-4">Here are a few projects I've worked on recently.</p>
           <Row className="justify-content-center cards">
-            {projects.length > 0 ? (
+            {Array.isArray(projects) && projects.length > 0 ? (
               projects.map((project, index) => (
                 <Col md={4} key={index} className="mb-4 d-flex hover-shadow hover-zoom">
                   <Card className="text-white bg-dark border border-secondary w-100 shadow-lg" style={{ minHeight: "400px" }}>
