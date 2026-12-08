@@ -1,35 +1,34 @@
 import { Container, Row, Col } from "react-bootstrap";
-import heroImage from "../assets/home-main.svg";
-import { useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import axios from "axios";
-import { DotLottieReact } from '@lottiefiles/dotlottie-react';
 import "./Hero.css"; // Make sure this CSS file exists
 import { FaFacebookF, FaInstagram, FaLinkedinIn, FaGithub } from "react-icons/fa";
-import resume from "../assets/Yashodeep-Joshi-CV.pdf"
+
+import { BACKEND_URL } from "../config/api";
+
+const MobileMascot3D = lazy(() => import("./MobileMascot3D"));
+const TITLES = ["Freelancer", "MERN Developer", "Full-Stack Builder"];
+
 export const HeroSection = () => {
-  const [user, setUser] = useState([]);
-  const titles = ["Freelancer", "MERN Developer"];
   const [text, setText] = useState("");
-  const [index, setIndex] = useState(0); // index in titles
+  const [index, setIndex] = useState(0); // index in TITLES
   const [subIndex, setSubIndex] = useState(0); // index in current word
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    axios
-      .get("http://localhost:8000/getcontact")
-      .then((res) => setUser(res.data))
-      .catch((err) => console.log(err));
+    // Warm up Render backend on landing so Projects & Certifications load faster on scroll
+    axios.get(`${BACKEND_URL}/getcontact`).catch((err) => console.log(err));
   }, []);
 
   useEffect(() => {
-    if (!deleting && subIndex === titles[index].length + 1) {
-      setTimeout(() => setDeleting(true), 1000); // pause before deleting
-      return;
+    if (!deleting && subIndex === TITLES[index].length + 1) {
+      const pause = setTimeout(() => setDeleting(true), 1000);
+      return () => clearTimeout(pause);
     }
 
     if (deleting && subIndex === 0) {
       setDeleting(false);
-      setIndex((prev) => (prev + 1) % titles.length);
+      setIndex((prev) => (prev + 1) % TITLES.length);
       return;
     }
 
@@ -41,24 +40,28 @@ export const HeroSection = () => {
   }, [subIndex, deleting, index]);
 
   useEffect(() => {
-    setText(titles[index].substring(0, subIndex));
+    setText(TITLES[index].substring(0, subIndex));
   }, [subIndex, index]);
 
   return (
     <div
       id="home"
-      className="hero-section text-white position-relative d-flex align-items-center"
+      className="hero-section text-white position-relative d-flex align-items-center py-5 py-lg-0"
       style={{
-        height: "100vh",
-        width: "100vw",
-        overflow: "hidden",
+        minHeight: "100vh",
+        width: "100%",
+        overflowX: "hidden",
         backgroundColor: "#090909",
       }}
     >
       <Container>
         <Row className="align-items-center">
           {/* Left side text content */}
-          <Col md={5} className="text-center text-md-start px-5">
+          <Col lg={6} md={12} className="text-center text-lg-start px-4 px-md-5 pt-5 pt-lg-0">
+            <div className="hero-badge">
+              <span className="hero-badge-dot" />
+              <span>&lt;/&gt; MERN &amp; Full-Stack Developer</span>
+            </div>
             <h1 className="mb-3">
               Hi There! <span className="wave">👋</span>
             </h1>
@@ -90,24 +93,16 @@ export const HeroSection = () => {
             </div>
           </Col>
 
-          {/* Right side Lottie animation */}
-          <Col
-            md={7}
-            className="d-none d-md-flex justify-content-center"
-            style={{ width: "50vw" }}
-          >
-            <DotLottieReact
-              src="https://lottie.host/9730ac13-9ed4-4b73-894d-8be8ac862536/yuklmpW0JU.lottie"
-              loop
-              autoplay
-            />
+          {/* Right side stage: desktop uses fixed ScrollMascot3D, mobile uses inline MobileMascot3D */}
+          <Col lg={6} md={12} className="d-flex justify-content-center mt-4 mt-lg-0">
+            <div className="d-none d-lg-block hero-stage-glow" />
+            <div className="d-block d-lg-none w-100">
+              <Suspense fallback={null}>
+                <MobileMascot3D />
+              </Suspense>
+            </div>
           </Col>
         </Row>
-
-        {/* Image: Visible on small screens, centered
-        <div className="d-block d-md-none text-center mt-4">
-          <img src={heroImage} alt="Hero Small" className="img-fluid" />
-        </div> */}
       </Container>
     </div>
   );

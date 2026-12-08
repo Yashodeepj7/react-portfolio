@@ -16,8 +16,8 @@ function Home2() {
     <div className="div">
     <Container fluid className="home-about-section" id="about">
       <Container>
-        <Row>
-          <Col md={8} className="home-about-description">
+        <Row className="align-items-center">
+          <Col lg={7} md={12} className="home-about-description">
             <h1>
               LET ME <span className="purple">INTRODUCE</span> MYSELF
             </h1>
@@ -32,10 +32,13 @@ function Home2() {
 </p>
 
           </Col>
-          <Col md={4} className="myAvtar">
-            <Tilt>
-              <img src={myImg} className="img-fluid avatar-img" alt="avatar" />
-            </Tilt>
+          <Col lg={5} md={12} className="myAvtar">
+            <div className="d-none d-lg-block" style={{ minHeight: "340px" }} />
+            <div className="d-block d-lg-none">
+              <Tilt>
+                <img src={myImg} className="img-fluid avatar-img" alt="avatar" />
+              </Tilt>
+            </div>
           </Col>
         </Row>
         <Row>
@@ -71,14 +74,14 @@ function Home2() {
       </Container>
      
     </Container>
-    <div style={{  backgroundColor: "#000000"}}>
+    <div style={{ backgroundColor: "#090909", paddingTop: "20px", paddingBottom: "40px" }}>
       <Container>
         <h1 className="project-heading py-3 ">
             <span className="text-light">My </span>
   <span className="purple">Techstack </span>
 </h1> 
 </Container>
-    <Container fluid className="m-0 p-0 "style={{  backgroundColor: "#000000"}}>
+    <Container fluid className="m-0 p-0" style={{ backgroundColor: "#090909" }}>
     <div className="scroll-fade-container">
   <div className="scroll-inner-center-wrapper">
     <div className="logo-row">

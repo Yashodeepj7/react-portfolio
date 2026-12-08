@@ -58,17 +58,54 @@
 }
 
 .resume-btn {
-     border: 2px solid #600c73;
-  /* background-color: #00f6ff; */
+  display: inline-block;
+  border: 2px solid #600c73;
   color: #00f6ff;
   font-weight: bold;
   border-radius: 999px;
-  padding: 10px 20px;
+  padding: 10px 24px;
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 .resume-btn:hover {
-  background-color: #ffffff;
+  background-color: #b84cff;
+  border-color: #b84cff;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(184, 76, 255, 0.45);
   transform: scale(1.05);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(184, 76, 255, 0.12);
+  border: 1px solid rgba(184, 76, 255, 0.4);
+  color: #00f6ff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  margin-bottom: 1.2rem;
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #00f6ff;
+  box-shadow: 0 0 8px #00f6ff;
+}
+
+.hero-stage-glow {
+  min-height: 460px;
+  width: 100%;
+  background: radial-gradient(
+    circle at 55% 52%,
+    rgba(184, 76, 255, 0.16) 0%,
+    rgba(0, 246, 255, 0.06) 38%,
+    transparent 72%
+  );
 }

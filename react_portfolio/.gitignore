@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw 3D source assets (keep final compressed public/models/developer.glb tracked)
+assets/animations/
+assets/model/
+
