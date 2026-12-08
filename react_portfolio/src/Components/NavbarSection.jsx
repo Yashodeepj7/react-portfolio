@@ -1,5 +1,7 @@
-import { Navbar, Nav, Container } from "react-bootstrap";
+import { Navbar, Nav } from "react-bootstrap";
 import { useState } from "react";
+import { FiArrowUpRight } from "react-icons/fi";
+import { RESUME_URL } from "../config/api";
 import "./Navigation.css";
 
 export const Navigation = () => {
@@ -7,24 +9,16 @@ export const Navigation = () => {
 
   return (
     <div className="nav-wrapper">
-      <Navbar
-        expand="md"
-        expanded={expanded}
-        className="nav-container shadow-lg"
-      >
-        {/* Logo */}
-        <Navbar.Brand href="#home" className="nav-logo">
-          YJ
+      <Navbar expand="md" expanded={expanded} className="nav-container">
+        <Navbar.Brand href="#home" className="nav-logo" onClick={() => setExpanded(false)}>
+          YJ<span className="nav-logo-dot">.</span>
         </Navbar.Brand>
 
-        {/* Toggle Button (only visible on mobile) */}
         <Navbar.Toggle
           aria-controls="basic-navbar-nav"
           onClick={() => setExpanded(expanded ? false : "expanded")}
-          className="text-white border-0"
         />
 
-        {/* Links */}
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="nav-links ms-auto text-center">
             <Nav.Link href="#home" onClick={() => setExpanded(false)}>
@@ -36,15 +30,17 @@ export const Navigation = () => {
             <Nav.Link href="#works" onClick={() => setExpanded(false)}>
               Work
             </Nav.Link>
-            <Nav.Link
-              href="https://showcase.talenlio.com/w/Yashodeep-Yogesh-Joshi-17895"
-            
-              onClick={() => setExpanded(false)}
-            >
-              Resume
-            </Nav.Link>
             <Nav.Link href="#contact" onClick={() => setExpanded(false)}>
               Contact
+            </Nav.Link>
+            <Nav.Link
+              href={RESUME_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="nav-resume-pill"
+              onClick={() => setExpanded(false)}
+            >
+              Resume <FiArrowUpRight />
             </Nav.Link>
           </Nav>
         </Navbar.Collapse>

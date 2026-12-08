@@ -1,50 +1,52 @@
 import React, { useState } from "react";
-import Portfolio from "../Portfolio";
 import { Container } from "react-bootstrap";
+import Portfolio from "../Portfolio";
 import { Certifications } from "./Certifications";
+import "./Works.css";
 
 export const Works = () => {
   const [activeTab, setActiveTab] = useState("portfolio");
 
-  const buttonStyle = (tab) => ({
-    borderRadius: "50px",
-    padding: "10px 25px",
-    border: "2px solid #600c73",
-    backgroundColor: activeTab === tab ? "#ffffff" : "transparent",
-    color: activeTab === tab ? "#000000" : "#ffffff",
-    margin: "0 10px",
-    transition: "all 0.3s ease-in-out",
-  });
-
   return (
-    <div id="works">
-    <Container fluid style={{ backgroundColor: "#0a0a0a", minHeight: "100vh" }}>
-      <Container className="text-center text-white py-5">
-        <h2 className="mb-4">
-          My Recent <span className="purple">Works</span>
-        </h2>
+    <section id="works" className="works-section">
+      <Container>
+        <div className="works-header">
+          <div>
+            <span className="section-eyebrow">03 / SELECTED WORK</span>
+            <h2 className="works-heading">
+              {activeTab === "portfolio" ? "Featured Projects" : "Certifications"}
+            </h2>
+            <p className="works-subtitle">
+              {activeTab === "portfolio"
+                ? "Production full-stack builds and real-world applications."
+                : "Verified courses and technical credentials."}
+            </p>
+          </div>
 
-        {/* Capsule Buttons */}
-        <div className="d-flex justify-content-center mb-5 flex-wrap">
-          <button
-            style={buttonStyle("portfolio")}
-            onClick={() => setActiveTab("portfolio")}
-          >
-            Portfolio
-          </button>
-          <button
-            style={buttonStyle("certifications")}
-            onClick={() => setActiveTab("certifications")}
-          >
-            Certifications
-          </button>
+          <div className="works-tabs" role="tablist" aria-label="Work categories">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "portfolio"}
+              className={`works-tab-btn ${activeTab === "portfolio" ? "active" : ""}`}
+              onClick={() => setActiveTab("portfolio")}
+            >
+              Projects
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "certifications"}
+              className={`works-tab-btn ${activeTab === "certifications" ? "active" : ""}`}
+              onClick={() => setActiveTab("certifications")}
+            >
+              Certifications
+            </button>
+          </div>
         </div>
 
-        {/* Conditional Rendering */}
-        {activeTab === "portfolio" && <Portfolio />}
-        {activeTab === "certifications" && <Certifications />}
+        {activeTab === "portfolio" ? <Portfolio /> : <Certifications />}
       </Container>
-    </Container>
-    </div>
+    </section>
   );
 };

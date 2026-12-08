@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { MdWavingHand } from "react-icons/md";
+import { FiCode, FiMousePointer, FiThumbsUp } from "react-icons/fi";
 import {
   createPlatformRing,
   disposeThreeScene,
@@ -9,10 +11,10 @@ import {
 import "./ScrollMascot3D.css";
 
 const MOBILE_ANIMS = [
-  { key: "wave", label: "👋 Wave" },
-  { key: "typing", label: "💻 Code" },
-  { key: "point", label: "👉 Point" },
-  { key: "thumbs_up", label: "👍 Hi!" },
+  { key: "wave", label: "Wave", icon: MdWavingHand },
+  { key: "typing", label: "Code", icon: FiCode },
+  { key: "point", label: "Point", icon: FiMousePointer },
+  { key: "thumbs_up", label: "Connect", icon: FiThumbsUp },
 ];
 
 /**
@@ -124,12 +126,19 @@ export default function MobileMascot3D() {
     };
   }, []);
 
+  const CurrentAnimIcon = MOBILE_ANIMS[animIdx].icon;
+
   return (
     <div className="mobile-mascot-wrapper">
       <div ref={mountRef} className="mobile-mascot-canvas" />
       {loaded && (
-        <button type="button" className="mobile-mascot-btn" onClick={cycleAnimation}>
-          {MOBILE_ANIMS[animIdx].label} • Tap to switch
+        <button
+          type="button"
+          className="mobile-mascot-btn d-inline-flex align-items-center gap-2"
+          onClick={cycleAnimation}
+        >
+          <CurrentAnimIcon />
+          <span>{MOBILE_ANIMS[animIdx].label} • Tap to switch</span>
         </button>
       )}
     </div>

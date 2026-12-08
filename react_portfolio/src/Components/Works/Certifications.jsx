@@ -1,4 +1,5 @@
-import { Container, Row, Col, Card, Spinner, Button } from "react-bootstrap";
+import { Row, Col, Spinner, Button } from "react-bootstrap";
+import { FiExternalLink } from "react-icons/fi";
 import { useFetchList } from "../../hooks/useFetchList";
 import "./Works.css";
 
@@ -10,67 +11,65 @@ export const Certifications = () => {
     retry,
   } = useFetchList("/api/certifications");
 
-  return (
-    <section id="certifications" className="certifications-section py-5">
-      <Container>
-        <h2 className="text-center mb-4 text-white">
-          My <span className="purple">Certifications</span>
-        </h2>
-        <p className="mb-4">Here are a few Certifications I&apos;ve earned recently.</p>
+  if (loading) {
+    return (
+      <div className="py-5 text-center text-white-50">
+        <Spinner animation="border" size="sm" className="me-2" />
+        Loading certifications...
+      </div>
+    );
+  }
 
-        {loading ? (
-          <div className="py-5 text-white-50">
-            <Spinner animation="border" size="sm" className="me-2" />
-            Loading certifications...
-          </div>
-        ) : error && certificationsData.length === 0 ? (
-          <div className="py-4">
-            <p className="text-white-50 mb-3">{error}</p>
-            <Button variant="outline-light" size="sm" onClick={retry}>
-              Retry
-            </Button>
-          </div>
-        ) : (
-          <Row>
-            {certificationsData.map((cert, index) => (
-              <Col md={4} sm={6} xs={12} key={cert._id || index} className="mb-4">
-                <Card className="cert-card h-100 text-white">
-                  {cert.imageUrl && (
-                    <div className="img-container">
-                      <Card.Img
-                        variant="top"
-                        src={cert.imageUrl}
-                        alt={`${cert.title} badge`}
-                        loading="lazy"
-                        className="cert-img"
-                      />
-                    </div>
-                  )}
-                  <Card.Body className="d-flex flex-column justify-content-between">
-                    <div>
-                      <Card.Title>{cert.title}</Card.Title>
-                      <Card.Subtitle className="mb-2" style={{ color: "#c770f0" }}>
-                        {cert.provider}
-                      </Card.Subtitle>
-                      <Card.Text className="text-white-50">Issued: {cert.issued}</Card.Text>
-                    </div>
-                    {cert.credentialUrl && (
-                      <a
-                        href={cert.credentialUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn btn-outline-light btn-sm mt-2"
-                      >
-                        View Certificate
-                      </a>
-                    )}
-                  </Card.Body>
-                </Card>
-              </Col>
-            ))}
-          </Row>
-        )}
-      </Container>
-    </section>
+  if (error && certificationsData.length === 0) {
+    return (
+      <div className="py-5 text-center">
+        <p className="text-white-50 mb-3">{error}</p>
+        <Button variant="outline-light" size="sm" onClick={retry}>
+          Retry
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <Row className="g-4">
+      {certificationsData.map((cert, index) => (
+        <Col lg={4} md={6} key={cert._id || index} className="d-flex">
+          <article className="editorial-card">
+            {cert.imageUrl && (
+              <div className="editorial-card-media">
+                <img
+                  src={cert.imageUrl}
+                  alt={`${cert.title} badge`}
+                  loading="lazy"
+                />
+              </div>
+            )}
+            <div className="editorial-card-body">
+              <div>
+                <div className="editorial-card-meta">
+                  <span className="editorial-provider">{cert.provider}</span>
+                  <span className="editorial-date">{cert.issued}</span>
+                </div>
+                <h3 className="editorial-card-title">{cert.title}</h3>
+              </div>
+
+              <div className="editorial-card-links mt-3">
+                {cert.credentialUrl && (
+                  <a
+                    href={cert.credentialUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="editorial-link-btn"
+                  >
+                    <FiExternalLink /> View Credential
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        </Col>
+      ))}
+    </Row>
   );
 };

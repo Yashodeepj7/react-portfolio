@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, Container, Form } from "react-bootstrap";
+import { Container, Form } from "react-bootstrap";
 import axios from "axios";
 import { BACKEND_URL } from "../config/api";
 
@@ -10,6 +10,7 @@ export const ContactSection = () => {
     message: "",
   });
   const [submitStatus, setSubmitStatus] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setNewUser({ ...newUser, [e.target.name]: e.target.value });
@@ -17,61 +18,74 @@ export const ContactSection = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
+    setSubmitStatus(null);
     try {
       await axios.post(`${BACKEND_URL}/register`, newUser);
       setNewUser({ name: "", email: "", message: "" });
-      setSubmitStatus({ type: "success", text: "Message sent! I'll get back soon." });
+      setSubmitStatus({ type: "success", text: "Message sent. I'll reply soon." });
     } catch (error) {
       console.error("Error adding user:", error);
-      setSubmitStatus({ type: "error", text: "Could not send message. Try again later." });
+      setSubmitStatus({
+        type: "error",
+        text: "Could not send right now. Please try again shortly.",
+      });
+    } finally {
+      setSubmitting(false);
     }
   };
 
   const inputStyle = {
-    backgroundColor: "#131320",
-    color: "#ffffff",
-    border: "1px solid rgba(184, 76, 255, 0.35)",
+    backgroundColor: "#0a0a0f",
+    color: "#f4f4f8",
+    border: "1px solid rgba(255, 255, 255, 0.1)",
     borderRadius: "10px",
-    padding: "10px 14px",
+    padding: "11px 14px",
+    fontSize: "0.95rem",
   };
 
   return (
-    <div
-      className="contact-section"
+    <section
       id="contact"
       style={{
-        background: "linear-gradient(180deg, #0a0a0a 0%, #090909 100%)",
-        padding: "70px 16px",
-        textAlign: "center",
+        padding: "84px 16px",
+        borderTop: "1px solid rgba(255, 255, 255, 0.08)",
       }}
     >
-      <Container>
-        <h2 style={{ color: "white", marginBottom: "10px", fontWeight: 700 }}>
-          Contact <span style={{ color: "#b84cff" }}>Me</span>
-        </h2>
-        <p style={{ color: "rgba(255,255,255,0.68)", marginBottom: "28px" }}>
-          Have a project or opportunity in mind? Let&apos;s build something great.
-        </p>
+      <Container style={{ maxWidth: "560px" }}>
+        <div className="text-center mb-4">
+          <span className="section-eyebrow">04 / CONTACT</span>
+          <h2
+            style={{
+              fontSize: "clamp(1.9rem, 3.4vw, 2.5rem)",
+              fontWeight: 700,
+              color: "#f4f4f8",
+              marginBottom: "8px",
+            }}
+          >
+            Let&apos;s work together.
+          </h2>
+          <p style={{ color: "#a1a1b5", fontSize: "0.98rem", marginBottom: 0 }}>
+            Have a product idea, freelance project, or role in mind? Drop a note below.
+          </p>
+        </div>
 
         <div
-          className="contact-form"
           style={{
-            backgroundColor: "rgba(18, 18, 30, 0.85)",
-            border: "1.5px solid rgba(184, 76, 255, 0.4)",
-            boxShadow: "0 10px 35px rgba(184, 76, 255, 0.12)",
-            padding: "32px",
+            backgroundColor: "#101018",
+            border: "1px solid rgba(255, 255, 255, 0.08)",
             borderRadius: "18px",
-            maxWidth: "500px",
-            margin: "0 auto",
-            textAlign: "left",
+            padding: "28px",
           }}
         >
           <Form onSubmit={handleSubmit}>
             <Form.Group controlId="formName">
-              <Form.Label style={{ color: "#e9d5ff", fontWeight: 500 }}>Name</Form.Label>
+              <Form.Label style={{ color: "#a1a1b5", fontSize: "0.86rem", fontWeight: 500 }}>
+                Name
+              </Form.Label>
               <Form.Control
                 type="text"
-                placeholder="Enter your name"
+                placeholder="Your name"
                 name="name"
                 value={newUser.name}
                 onChange={handleChange}
@@ -81,27 +95,33 @@ export const ContactSection = () => {
             </Form.Group>
 
             <Form.Group controlId="formEmail" className="mt-3">
-              <Form.Label style={{ color: "#e9d5ff", fontWeight: 500 }}>Email</Form.Label>
+              <Form.Label style={{ color: "#a1a1b5", fontSize: "0.86rem", fontWeight: 500 }}>
+                Email
+              </Form.Label>
               <Form.Control
                 type="email"
-                placeholder="Enter your email"
+                placeholder="you@example.com"
                 name="email"
                 value={newUser.email}
                 onChange={handleChange}
                 style={inputStyle}
+                required
               />
             </Form.Group>
 
             <Form.Group controlId="formMessage" className="mt-3">
-              <Form.Label style={{ color: "#e9d5ff", fontWeight: 500 }}>Message</Form.Label>
+              <Form.Label style={{ color: "#a1a1b5", fontSize: "0.86rem", fontWeight: 500 }}>
+                Message
+              </Form.Label>
               <Form.Control
                 as="textarea"
                 rows={4}
-                placeholder="Enter your message"
+                placeholder="Tell me a little about your project..."
                 name="message"
                 value={newUser.message}
                 onChange={handleChange}
                 style={inputStyle}
+                required
               />
             </Form.Group>
 
@@ -109,32 +129,37 @@ export const ContactSection = () => {
               <div
                 className="mt-3"
                 style={{
-                  fontSize: "0.9rem",
-                  color: submitStatus.type === "success" ? "#00f6ff" : "#ff85a1",
+                  fontSize: "0.88rem",
+                  color: submitStatus.type === "success" ? "#22d3ee" : "#fb7185",
                 }}
               >
                 {submitStatus.text}
               </div>
             )}
 
-            <Button
+            <button
               type="submit"
+              disabled={submitting}
               className="mt-4"
               style={{
                 width: "100%",
                 borderRadius: "999px",
-                padding: "10px 20px",
-                fontWeight: 700,
+                padding: "11px 20px",
+                fontWeight: 600,
+                fontSize: "0.95rem",
                 border: "none",
-                background: "linear-gradient(90deg, #b84cff 0%, #600c73 100%)",
-                boxShadow: "0 4px 18px rgba(184, 76, 255, 0.35)",
+                backgroundColor: "#f4f4f8",
+                color: "#08080c",
+                cursor: submitting ? "wait" : "pointer",
+                opacity: submitting ? 0.7 : 1,
+                transition: "background-color 0.2s ease",
               }}
             >
-              Send Message
-            </Button>
+              {submitting ? "Sending..." : "Send Message"}
+            </button>
           </Form>
         </div>
       </Container>
-    </div>
+    </section>
   );
 };

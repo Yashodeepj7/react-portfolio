@@ -3,6 +3,8 @@ import * as THREE from "three";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { MdWavingHand } from "react-icons/md";
+import { FiCode, FiMousePointer, FiThumbsUp } from "react-icons/fi";
 import {
   createPlatformRing,
   disposeThreeScene,
@@ -14,10 +16,10 @@ import "./ScrollMascot3D.css";
 gsap.registerPlugin(ScrollTrigger);
 
 const CHAPTER_LABELS = {
-  home: "👋 Welcome (Click to Wave)",
-  about: "💻 Building Full-Stack Apps",
-  works: "👉 Check Out My Works",
-  contact: "👍 Let's Connect!",
+  home: { icon: MdWavingHand, text: "Welcome (Click to Wave)" },
+  about: { icon: FiCode, text: "Building Full-Stack Apps" },
+  works: { icon: FiMousePointer, text: "Check Out My Works" },
+  contact: { icon: FiThumbsUp, text: "Let's Connect" },
 };
 
 const CHAPTER_POSE = {
@@ -314,6 +316,9 @@ export default function ScrollMascot3D() {
     }, 2600);
   };
 
+  const activeChapterInfo = CHAPTER_LABELS[chapter] || CHAPTER_LABELS.home;
+  const ActiveChapterIcon = activeChapterInfo.icon;
+
   return (
     <>
       <div className="scroll-mascot-layer" aria-hidden="true">
@@ -333,7 +338,8 @@ export default function ScrollMascot3D() {
           onClick={handleBadgeClick}
           title="Click to make the 3D developer wave"
         >
-          {CHAPTER_LABELS[chapter]}
+          <ActiveChapterIcon style={{ color: "#22d3ee", fontSize: "0.95rem" }} />
+          <span>{activeChapterInfo.text}</span>
         </button>
       )}
     </>

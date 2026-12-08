@@ -35,23 +35,21 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 15px;
+  padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(14, 14, 24, 0.86);
-  border: 1.5px solid #600c73;
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
+  background: rgba(16, 16, 24, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f4f8;
+  font-size: 0.78rem;
+  font-weight: 500;
   cursor: pointer;
   pointer-events: auto;
-  backdrop-filter: blur(8px);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+  backdrop-filter: blur(10px);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .scroll-mascot-badge:hover {
-  border-color: #b84cff;
-  color: #00f6ff;
-  box-shadow: 0 0 16px rgba(184, 76, 255, 0.35);
+  border-color: rgba(184, 76, 255, 0.55);
   transform: translateY(-2px);
 }
 
