@@ -6,7 +6,7 @@ import Techstack from "./Techstack";
 import "./About.css";
 
 const PILLARS = [
-  { label: "FRONTEND", value: "React & Modern UI" },
+  { label: "FRONTEND", value: "React, Next.js & UI" },
   { label: "BACKEND", value: "Node, Express & APIs" },
   { label: "DATABASE", value: "MongoDB & SQL" },
 ];
@@ -28,7 +28,7 @@ function About() {
                 <p>
                   I enjoy turning complex problems into fast, intuitive web experiences.
                   My core foundation spans{" "}
-                  <strong>JavaScript, React, Java, HTML, and CSS</strong>, backed by
+                  <strong>JavaScript, React, Next.js, HTML, and CSS</strong>, backed by
                   hands-on full-stack product development.
                 </p>
                 <p className="mb-0">
