@@ -5,6 +5,7 @@ import { useFetchList } from "../hooks/useFetchList";
 
 const Portfolio = () => {
   const { data: projects, loading, error, retry } = useFetchList("/getproject");
+  const visibleProjects = projects.filter((project) => project.isVisible !== false);
 
   if (loading) {
     return (
@@ -15,7 +16,7 @@ const Portfolio = () => {
     );
   }
 
-  if (error && projects.length === 0) {
+  if (error && visibleProjects.length === 0) {
     return (
       <div className="py-5 text-center">
         <p className="text-white-50 mb-3">{error}</p>
@@ -28,7 +29,7 @@ const Portfolio = () => {
 
   return (
     <Row className="g-4">
-      {projects.map((project, index) => (
+      {visibleProjects.map((project, index) => (
         <Col lg={4} md={6} key={project._id || index} className="d-flex">
           <article className="editorial-card">
             {project.image && (

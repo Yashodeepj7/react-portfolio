@@ -6,7 +6,11 @@ const projectSchema = mongoose.Schema({ //S must be capital and creating collect
     projectDisc:String,
     githubLink:String,
     demoLink:String,
-    image:String
+    image:String,
+    isVisible: {
+        type: Boolean,
+        default: true,
+    },
 });
 
 

@@ -1,8 +1,8 @@
 import Table from "react-bootstrap/Table";
-import { Container, Button, Form, Modal } from "react-bootstrap";
+import { Container, Button, Form, Modal, Badge } from "react-bootstrap";
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { FaPlus, FaRegEdit } from "react-icons/fa";
+import { FaPlus, FaRegEdit, FaEye, FaEyeSlash } from "react-icons/fa";
 import { MdDeleteOutline } from "react-icons/md";
 import "./style.css";
 
@@ -11,44 +11,48 @@ export const FormCompo = () => {
   const [user, setUser] = useState([]);
   const [showForm, setShowForm] = useState(false);
   const [showEditForm, setShowEditForm] = useState(false);
+  const [togglingId, setTogglingId] = useState(null);
   const [newUser, setNewUser] = useState({
     projectName: "",
     projectDisc: "",
     githubLink: "",
     demoLink: "",
     image: null,
+    isVisible: true,
   });
   const [editingUser, setEditingUser] = useState(null);
 
-  // Fetch projects
-useEffect(() => {
-  axios
-    .get(`${process.env.REACT_APP_BACKEND_URL}/getproject`)
-    .then((res) => {
-      // console.log("GET /getproject RESPONSE:", res.data); // 👀 Add this
-      console.log("Backend URL:", process.env.REACT_APP_BACKEND_URL);
-
-      setUser(res.data);
-    })
-    .catch((err) => console.log(err));
-}, []);
-
+  // Fetch all projects (including hidden ones for dashboard management)
+  useEffect(() => {
+    axios
+      .get(`${backendUrl}/getproject?includeHidden=true`)
+      .then((res) => {
+        setUser(Array.isArray(res.data) ? res.data : []);
+      })
+      .catch((err) => console.log(err));
+  }, [backendUrl]);
 
   // Handle Add Form Change
   const handleChange = (e) => {
-    if (e.target.name === "image") {
-      setNewUser({ ...newUser, image: e.target.files[0] });
+    const { name, type, checked, files, value } = e.target;
+    if (name === "image") {
+      setNewUser({ ...newUser, image: files[0] });
+    } else if (type === "checkbox") {
+      setNewUser({ ...newUser, [name]: checked });
     } else {
-      setNewUser({ ...newUser, [e.target.name]: e.target.value });
+      setNewUser({ ...newUser, [name]: value });
     }
   };
 
   // Handle Edit Form Change
   const handleEditChange = (e) => {
-    if (e.target.name === "image") {
-      setEditingUser({ ...editingUser, image: e.target.files[0] });
+    const { name, type, checked, files, value } = e.target;
+    if (name === "image") {
+      setEditingUser({ ...editingUser, image: files[0] });
+    } else if (type === "checkbox") {
+      setEditingUser({ ...editingUser, [name]: checked });
     } else {
-      setEditingUser({ ...editingUser, [e.target.name]: e.target.value });
+      setEditingUser({ ...editingUser, [name]: value });
     }
   };
 
@@ -61,9 +65,10 @@ useEffect(() => {
       formData.append("projectDisc", newUser.projectDisc);
       formData.append("githubLink", newUser.githubLink);
       formData.append("demoLink", newUser.demoLink);
-  
+      formData.append("isVisible", String(newUser.isVisible));
+
       if (newUser.image) formData.append("image", newUser.image);
-  
+
       const response = await axios.post(
         `${backendUrl}/registerproject`,
         formData,
@@ -71,23 +76,32 @@ useEffect(() => {
           headers: { "Content-Type": "multipart/form-data" },
         }
       );
-  
+
       setUser([...user, response.data]);
       setShowForm(false);
-      setNewUser({ projectName: "", projectDisc: "", githubLink: "", demoLink: "", image: null });
+      setNewUser({
+        projectName: "",
+        projectDisc: "",
+        githubLink: "",
+        demoLink: "",
+        image: null,
+        isVisible: true,
+      });
     } catch (error) {
       if (error.response && error.response.status === 400) {
-        alert(error.response.data.message); // 💡 Show alert for large file
+        alert(error.response.data.message);
       } else {
         console.error("Error adding project:", error);
       }
     }
   };
-  
 
   // Open Edit Modal
   const handleEdit = (userData) => {
-    setEditingUser(userData);
+    setEditingUser({
+      ...userData,
+      isVisible: userData.isVisible !== false,
+    });
     setShowEditForm(true);
   };
 
@@ -98,12 +112,15 @@ useEffect(() => {
       const formData = new FormData();
       formData.append("projectName", editingUser.projectName);
       formData.append("projectDisc", editingUser.projectDisc);
-      formData.append("githubLink", editingUser.githubLink);
-      formData.append("demoLink", editingUser.demoLink);
+      formData.append("githubLink", editingUser.githubLink || "");
+      formData.append("demoLink", editingUser.demoLink || "");
+      formData.append("isVisible", String(editingUser.isVisible !== false));
 
-      if (editingUser.image) formData.append("image", editingUser.image);
+      if (editingUser.image && typeof editingUser.image !== "string") {
+        formData.append("image", editingUser.image);
+      }
 
-      await axios.put(
+      const response = await axios.put(
         `${backendUrl}/updateproject/${editingUser._id}`,
         formData,
         {
@@ -111,10 +128,33 @@ useEffect(() => {
         }
       );
 
-      setUser(user.map((u) => (u._id === editingUser._id ? editingUser : u)));
+      const updatedProject =
+        response.data && response.data._id ? response.data : editingUser;
+      setUser(user.map((u) => (u._id === editingUser._id ? updatedProject : u)));
       setShowEditForm(false);
     } catch (error) {
       console.error("Error updating project:", error);
+    }
+  };
+
+  // Toggle Hide / Visible
+  const handleToggleVisibility = async (project) => {
+    const nextVisible = project.isVisible === false;
+    setTogglingId(project._id);
+    try {
+      const response = await axios.patch(
+        `${backendUrl}/toggleproject/${project._id}`,
+        { isVisible: nextVisible }
+      );
+      const updated =
+        response.data && response.data._id
+          ? response.data
+          : { ...project, isVisible: nextVisible };
+      setUser(user.map((u) => (u._id === project._id ? updated : u)));
+    } catch (error) {
+      console.error("Error toggling visibility:", error);
+    } finally {
+      setTogglingId(null);
     }
   };
 
@@ -173,48 +213,78 @@ useEffect(() => {
               <th>Project Name</th>
               <th>Description</th>
               <th>Github Link</th>
-              {/* <th>Demo Link</th> */}
               <th>Image</th>
+              <th>Status</th>
               <th>Actions</th>
             </tr>
           </thead>
           <tbody className="tbody">
-            {user.map((demo, id) => (
-              <tr key={id}>
-                <td>{demo.projectName}</td>
-                <td>{demo.projectDisc}</td>
-                <td>{demo.githubLink}<br />{demo.demoLink}</td>
-                
-                <td>
-                  {demo.image && (
-                    <img
-                      src={demo.image} // Using the image URL from the API
-                      alt="Project"
-                      style={{ width: "50px", height: "50px" }}
-                    />
-                  )}
-                 
-                </td>
-                <td>
-                  <Button
-                    variant="secondary"
-                    className="mx-2"
-                    onClick={() => handleEdit(demo)}
-                  >
-                    Update
-                    <span className="ms-1">
-                      <FaRegEdit />
-                    </span>
-                  </Button>
-                  <Button
-                    variant="danger"
-                    onClick={() => handleDelete(demo._id)}
-                  >
-                    Delete <MdDeleteOutline />
-                  </Button>
-                </td>
-              </tr>
-            ))}
+            {user.map((demo, id) => {
+              const isVisible = demo.isVisible !== false;
+              return (
+                <tr key={demo._id || id} style={{ opacity: isVisible ? 1 : 0.65 }}>
+                  <td>{demo.projectName}</td>
+                  <td>{demo.projectDisc}</td>
+                  <td>
+                    {demo.githubLink}
+                    <br />
+                    {demo.demoLink}
+                  </td>
+
+                  <td>
+                    {demo.image && (
+                      <img
+                        src={demo.image}
+                        alt="Project"
+                        style={{ width: "50px", height: "50px" }}
+                      />
+                    )}
+                  </td>
+                  <td>
+                    <Badge bg={isVisible ? "success" : "secondary"}>
+                      {isVisible ? "Visible" : "Hidden"}
+                    </Badge>
+                  </td>
+                  <td>
+                    <div className="d-flex flex-wrap gap-2">
+                      <Button
+                        variant={isVisible ? "outline-warning" : "outline-success"}
+                        size="sm"
+                        disabled={togglingId === demo._id}
+                        onClick={() => handleToggleVisibility(demo)}
+                      >
+                        {isVisible ? (
+                          <>
+                            <FaEyeSlash className="me-1" /> Hide
+                          </>
+                        ) : (
+                          <>
+                            <FaEye className="me-1" /> Visible
+                          </>
+                        )}
+                      </Button>
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => handleEdit(demo)}
+                      >
+                        Update
+                        <span className="ms-1">
+                          <FaRegEdit />
+                        </span>
+                      </Button>
+                      <Button
+                        variant="danger"
+                        size="sm"
+                        onClick={() => handleDelete(demo._id)}
+                      >
+                        Delete <MdDeleteOutline />
+                      </Button>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </Table>
       </Container>
@@ -265,7 +335,6 @@ useEffect(() => {
                 onChange={handleChange}
               />
             </Form.Group>
-
             <Form.Group className="mb-3">
               <Form.Label>Image:</Form.Label>
               <Form.Control
@@ -273,6 +342,16 @@ useEffect(() => {
                 name="image"
                 onChange={handleChange}
                 accept="image/*"
+              />
+            </Form.Group>
+            <Form.Group className="mb-3">
+              <Form.Check
+                type="switch"
+                id="add-project-visible"
+                label="Visible on public portfolio"
+                name="isVisible"
+                checked={newUser.isVisible}
+                onChange={handleChange}
               />
             </Form.Group>
             <Modal.Footer>
@@ -323,6 +402,16 @@ useEffect(() => {
                   name="image"
                   onChange={handleEditChange}
                   accept="image/*"
+                />
+              </Form.Group>
+              <Form.Group className="mb-3">
+                <Form.Check
+                  type="switch"
+                  id="edit-project-visible"
+                  label="Visible on public portfolio"
+                  name="isVisible"
+                  checked={editingUser.isVisible !== false}
+                  onChange={handleEditChange}
                 />
               </Form.Group>
               <Modal.Footer>

@@ -2,7 +2,13 @@ const express = require('express');
 
 const route = express.Router()
 
-const {addProject,getProject,deleteProject,updateProject} = require('../Controller/projectController')
+const {
+  addProject,
+  getProject,
+  deleteProject,
+  updateProject,
+  toggleProjectVisibility,
+} = require('../Controller/projectController')
 
 //multer file
 const {photoUpload} = require('../fileUpload')
@@ -44,5 +50,8 @@ route.put('/updateproject/:_id', (req, res) => {
     updateProject(req, res);
   });
 });
+
+// TOGGLE VISIBILITY (hide / visible)
+route.patch('/toggleproject/:_id', toggleProjectVisibility);
 
 module.exports = route;
