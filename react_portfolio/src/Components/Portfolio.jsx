@@ -57,20 +57,20 @@ const Portfolio = () => {
                   <a
                     href={project.githubLink}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="editorial-link-btn"
                   >
-                    <FiGithub /> Code
+                    <FiGithub aria-hidden="true" /> Code
                   </a>
                 )}
                 {project.demoLink && (
                   <a
                     href={project.demoLink}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="editorial-link-btn primary"
                   >
-                    <FiExternalLink /> Live Demo
+                    <FiExternalLink aria-hidden="true" /> Live Demo
                   </a>
                 )}
               </div>

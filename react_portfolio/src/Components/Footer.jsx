@@ -17,7 +17,7 @@ export const Footer = () => {
           <a
             href="https://github.com/Yashodeepj7"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             style={{ color: "#a1a1b5" }}
           >
             GitHub
@@ -25,7 +25,7 @@ export const Footer = () => {
           <a
             href="https://www.linkedin.com/in/yashodeep-joshi-ba9295244/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             style={{ color: "#a1a1b5" }}
           >
             LinkedIn

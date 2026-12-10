@@ -49,7 +49,7 @@ export const HeroSection = () => {
         <Row className="align-items-center">
           <Col lg={6} md={12} className="text-center text-lg-start px-3 px-md-4">
             <div className="hero-status">
-              <span className="hero-status-dot" />
+              <span className="hero-status-dot" aria-hidden="true" />
               <span>Available for freelance &amp; product roles</span>
             </div>
 
@@ -75,10 +75,10 @@ export const HeroSection = () => {
               <a
                 href={RESUME_URL}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="hero-btn-secondary"
               >
-                Resume <FiArrowUpRight />
+                Resume <FiArrowUpRight aria-hidden="true" />
               </a>
             </div>
 
@@ -86,38 +86,38 @@ export const HeroSection = () => {
               <a
                 href="https://github.com/Yashodeepj7"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="GitHub"
                 className="social-icon"
               >
-                <FaGithub />
+                <FaGithub aria-hidden="true" />
               </a>
               <a
                 href="https://www.linkedin.com/in/yashodeep-joshi-ba9295244/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className="social-icon"
               >
-                <FaLinkedinIn />
+                <FaLinkedinIn aria-hidden="true" />
               </a>
               <a
                 href="https://www.instagram.com/mr_yasho_101/profilecard/?igsh=MnZoaWZrYWFxdzM1"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="social-icon"
               >
-                <FaInstagram />
+                <FaInstagram aria-hidden="true" />
               </a>
               <a
                 href="https://www.facebook.com/yashodeep.joshi.7?rdid=Oein82x9kKXKGwDL&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2FQiXuBLm9qXQerrK4%2F#"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="Facebook"
                 className="social-icon"
               >
-                <FaFacebookF />
+                <FaFacebookF aria-hidden="true" />
               </a>
             </div>
           </Col>

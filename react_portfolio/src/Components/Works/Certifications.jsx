@@ -60,10 +60,10 @@ export const Certifications = () => {
                   <a
                     href={cert.credentialUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="editorial-link-btn"
                   >
-                    <FiExternalLink /> View Credential
+                    <FiExternalLink aria-hidden="true" /> View Credential
                   </a>
                 )}
               </div>

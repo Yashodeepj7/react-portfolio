@@ -36,11 +36,11 @@ export const Navigation = () => {
             <Nav.Link
               href={RESUME_URL}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="nav-resume-pill"
               onClick={() => setExpanded(false)}
             >
-              Resume <FiArrowUpRight />
+              Resume <FiArrowUpRight aria-hidden="true" />
             </Nav.Link>
           </Nav>
         </Navbar.Collapse>
