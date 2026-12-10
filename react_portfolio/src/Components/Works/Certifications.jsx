@@ -40,8 +40,9 @@ export const Certifications = () => {
               <div className="editorial-card-media">
                 <img
                   src={cert.imageUrl}
-                  alt={`${cert.title} badge`}
+                  alt={`${cert.title} certificate by ${cert.provider || "issuer"}`}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             )}

@@ -8,8 +8,8 @@ export const Navigation = () => {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <div className="nav-wrapper">
-      <Navbar expand="md" expanded={expanded} className="nav-container">
+    <header className="nav-wrapper">
+      <Navbar expand="md" expanded={expanded} className="nav-container" aria-label="Primary navigation">
         <Navbar.Brand href="#home" className="nav-logo" onClick={() => setExpanded(false)}>
           YJ<span className="nav-logo-dot">.</span>
         </Navbar.Brand>
@@ -45,6 +45,6 @@ export const Navigation = () => {
           </Nav>
         </Navbar.Collapse>
       </Navbar>
-    </div>
+    </header>
   );
 };

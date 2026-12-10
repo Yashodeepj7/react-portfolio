@@ -25,18 +25,22 @@ export const Works = () => {
 
           <div className="works-tabs" role="tablist" aria-label="Work categories">
             <button
+              id="tab-portfolio"
               type="button"
               role="tab"
               aria-selected={activeTab === "portfolio"}
+              aria-controls="panel-portfolio"
               className={`works-tab-btn ${activeTab === "portfolio" ? "active" : ""}`}
               onClick={() => setActiveTab("portfolio")}
             >
               Projects
             </button>
             <button
+              id="tab-certifications"
               type="button"
               role="tab"
               aria-selected={activeTab === "certifications"}
+              aria-controls="panel-certifications"
               className={`works-tab-btn ${activeTab === "certifications" ? "active" : ""}`}
               onClick={() => setActiveTab("certifications")}
             >
@@ -45,7 +49,22 @@ export const Works = () => {
           </div>
         </div>
 
-        {activeTab === "portfolio" ? <Portfolio /> : <Certifications />}
+        <div
+          id="panel-portfolio"
+          role="tabpanel"
+          aria-labelledby="tab-portfolio"
+          hidden={activeTab !== "portfolio"}
+        >
+          <Portfolio />
+        </div>
+        <div
+          id="panel-certifications"
+          role="tabpanel"
+          aria-labelledby="tab-certifications"
+          hidden={activeTab !== "certifications"}
+        >
+          <Certifications />
+        </div>
       </Container>
     </section>
   );

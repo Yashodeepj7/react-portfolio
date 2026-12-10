@@ -38,6 +38,7 @@ const Portfolio = () => {
                   src={project.image}
                   alt={project.projectName || "Project preview"}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             )}

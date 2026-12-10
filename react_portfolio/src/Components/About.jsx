@@ -53,7 +53,13 @@ function About() {
               <div className="d-none d-lg-block" style={{ minHeight: "340px" }} />
               <div className="d-block d-lg-none">
                 <Tilt>
-                  <img src={myImg} className="img-fluid avatar-img" alt="avatar" />
+                  <img
+                    src={myImg}
+                    className="img-fluid avatar-img"
+                    alt="Yashodeep Joshi — Full Stack MERN Developer avatar"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </Tilt>
               </div>
             </Col>

@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08080c" />
     <link rel="icon" type="image/png" href="/fv.png" />
+    <link rel="dns-prefetch" href="https://react-portfolio-8w23.onrender.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,7 +17,6 @@
     <title>Yashodeep Joshi | Full Stack MERN Developer Portfolio</title>
     <meta name="title" content="Yashodeep Joshi | Full Stack MERN Developer Portfolio" />
     <meta name="description" content="Official portfolio of Yashodeep Joshi, a Full Stack MERN Developer specializing in React, Node.js, Express, and MongoDB. Explore projects, skills, resume, and contact." />
-    <meta name="keywords" content="Yashodeep Joshi, Yashodeep, Yashodeep portfolio, MERN Developer, React Developer, Full Stack Web Developer, Freelance Developer" />
     <meta name="author" content="Yashodeep Joshi" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://yashodeep-portfolio.vercel.app/" />
@@ -25,37 +26,85 @@
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content="Yashodeep Joshi Portfolio" />
     <meta property="og:url" content="https://yashodeep-portfolio.vercel.app/" />
     <meta property="og:title" content="Yashodeep Joshi | Full Stack MERN Developer Portfolio" />
     <meta property="og:description" content="Official portfolio of Yashodeep Joshi, a Full Stack MERN Developer specializing in React, Node.js, Express, and MongoDB." />
     <meta property="og:image" content="https://yashodeep-portfolio.vercel.app/fv.png" />
+    <meta property="og:image:alt" content="Yashodeep Joshi — Full Stack MERN Developer Portfolio" />
 
     <!-- Twitter Card -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://yashodeep-portfolio.vercel.app/" />
-    <meta property="twitter:title" content="Yashodeep Joshi | Full Stack MERN Developer Portfolio" />
-    <meta property="twitter:description" content="Official portfolio of Yashodeep Joshi, a Full Stack MERN Developer specializing in React, Node.js, Express, and MongoDB." />
-    <meta property="twitter:image" content="https://yashodeep-portfolio.vercel.app/fv.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://yashodeep-portfolio.vercel.app/" />
+    <meta name="twitter:title" content="Yashodeep Joshi | Full Stack MERN Developer Portfolio" />
+    <meta name="twitter:description" content="Official portfolio of Yashodeep Joshi, a Full Stack MERN Developer specializing in React, Node.js, Express, and MongoDB." />
+    <meta name="twitter:image" content="https://yashodeep-portfolio.vercel.app/fv.png" />
+    <meta name="twitter:image:alt" content="Yashodeep Joshi — Full Stack MERN Developer Portfolio" />
 
     <!-- Structured Data (JSON-LD) for Google Search / Knowledge Panel -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Yashodeep Joshi",
-      "url": "https://yashodeep-portfolio.vercel.app/",
-      "jobTitle": "Full Stack MERN Developer",
-      "sameAs": [
-        "https://github.com/Yashodeepj7",
-        "https://www.linkedin.com/in/yashodeep-joshi-ba9295244/",
-        "https://www.instagram.com/mr_yasho_101/",
-        "https://www.facebook.com/yashodeep.joshi.7"
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://yashodeep-portfolio.vercel.app/#person",
+          "name": "Yashodeep Joshi",
+          "givenName": "Yashodeep",
+          "familyName": "Joshi",
+          "url": "https://yashodeep-portfolio.vercel.app/",
+          "image": "https://yashodeep-portfolio.vercel.app/fv.png",
+          "jobTitle": "Full Stack MERN Developer",
+          "description": "Full Stack MERN Developer specializing in React, Next.js, Node.js, Express, and MongoDB.",
+          "knowsAbout": [
+            "React",
+            "Next.js",
+            "Node.js",
+            "Express.js",
+            "MongoDB",
+            "JavaScript",
+            "Java",
+            "Full Stack Web Development"
+          ],
+          "sameAs": [
+            "https://github.com/Yashodeepj7",
+            "https://www.linkedin.com/in/yashodeep-joshi-ba9295244/",
+            "https://www.instagram.com/mr_yasho_101/",
+            "https://www.facebook.com/yashodeep.joshi.7"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://yashodeep-portfolio.vercel.app/#website",
+          "url": "https://yashodeep-portfolio.vercel.app/",
+          "name": "Yashodeep Joshi | Full Stack MERN Developer Portfolio",
+          "description": "Official portfolio of Yashodeep Joshi showcasing MERN stack projects, technical skills, and certifications.",
+          "inLanguage": "en",
+          "author": {
+            "@id": "https://yashodeep-portfolio.vercel.app/#person"
+          }
+        }
       ]
     }
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main>
+        <h1>Yashodeep Joshi — Full Stack MERN Developer</h1>
+        <p>
+          Full-stack web developer specializing in React, Next.js, Node.js, Express, and MongoDB.
+          Enable JavaScript to view the interactive portfolio, 3D mascot, projects, and certifications.
+        </p>
+        <p>
+          Profiles:
+          <a href="https://github.com/Yashodeepj7">GitHub</a> |
+          <a href="https://www.linkedin.com/in/yashodeep-joshi-ba9295244/">LinkedIn</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -28,56 +28,69 @@ import {
 import { TbBrandGolang } from "react-icons/tb";
 import "./About.css";
 
-const techIcons = [
-  <SiGithub />,
-  <SiPostman />,
-  <SiVite />,
-  <SiTailwindcss />,
-  <SiBootstrap />,
-  <DiHtml5 />,
-  <DiCss3 />,
-  <SiExpress />,
-  <SiMysql />,
-  <CgCPlusPlus />,
-  <DiJavascript1 />,
-  <TbBrandGolang />,
-  <DiNodejs />,
-  <DiReact />,
-  <SiSolidity />,
-  <DiMongodb />,
-  <SiNextdotjs />,
-  <DiGit />,
-  <SiFirebase />,
-  <SiRedis />,
-  <SiPostgresql />,
-  <DiPython />,
-  <DiJava />,
+const TECH_STACK = [
+  { name: "GitHub", Icon: SiGithub },
+  { name: "Postman", Icon: SiPostman },
+  { name: "Vite", Icon: SiVite },
+  { name: "Tailwind CSS", Icon: SiTailwindcss },
+  { name: "Bootstrap", Icon: SiBootstrap },
+  { name: "HTML5", Icon: DiHtml5 },
+  { name: "CSS3", Icon: DiCss3 },
+  { name: "Express.js", Icon: SiExpress },
+  { name: "MySQL", Icon: SiMysql },
+  { name: "C++", Icon: CgCPlusPlus },
+  { name: "JavaScript", Icon: DiJavascript1 },
+  { name: "Go", Icon: TbBrandGolang },
+  { name: "Node.js", Icon: DiNodejs },
+  { name: "React", Icon: DiReact },
+  { name: "Solidity", Icon: SiSolidity },
+  { name: "MongoDB", Icon: DiMongodb },
+  { name: "Next.js", Icon: SiNextdotjs },
+  { name: "Git", Icon: DiGit },
+  { name: "Firebase", Icon: SiFirebase },
+  { name: "Redis", Icon: SiRedis },
+  { name: "PostgreSQL", Icon: SiPostgresql },
+  { name: "Python", Icon: DiPython },
+  { name: "Java", Icon: DiJava },
 ];
 
+function TechMarqueeRow({ items, direction }) {
+  return (
+    <div className={`tech-scroll-row ${direction}`} aria-hidden="true">
+      <div className="tech-scroll-track">
+        {[...items, ...items].map((item, index) => {
+          const IconComponent = item.Icon;
+          return (
+            <div
+              className="tech-scroll-card"
+              key={`${direction}-${item.name}-${index}`}
+              title={item.name}
+            >
+              <div className="icon-wrapper">
+                <IconComponent />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 function TechstackScroll() {
-  const firstRowIcons = techIcons.slice(0, Math.ceil(techIcons.length / 2) + 1);
-  const secondRowIcons = techIcons.slice(Math.ceil(techIcons.length / 2) + 1);
+  const splitIndex = Math.ceil(TECH_STACK.length / 2) + 1;
+  const firstRowIcons = TECH_STACK.slice(0, splitIndex);
+  const secondRowIcons = TECH_STACK.slice(splitIndex);
 
   return (
     <div className="tech-scroll-wrapper">
-      <div className="tech-scroll-row rtl">
-        <div className="tech-scroll-track">
-          {[...firstRowIcons, ...firstRowIcons].map((icon, index) => (
-            <div className="tech-scroll-card" key={`top-${index}`}>
-              <div className="icon-wrapper">{icon}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-      <div className="tech-scroll-row ltr">
-        <div className="tech-scroll-track">
-          {[...secondRowIcons, ...secondRowIcons].map((icon, index) => (
-            <div className="tech-scroll-card" key={`bottom-${index}`}>
-              <div className="icon-wrapper">{icon}</div>
-            </div>
-          ))}
-        </div>
-      </div>
+      <ul className="visually-hidden" aria-label="Technologies and tools">
+        {TECH_STACK.map(({ name }) => (
+          <li key={name}>{name}</li>
+        ))}
+      </ul>
+      <TechMarqueeRow items={firstRowIcons} direction="rtl" />
+      <TechMarqueeRow items={secondRowIcons} direction="ltr" />
     </div>
   );
 }

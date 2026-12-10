@@ -31,10 +31,12 @@ const App = () => {
           <ScrollMascot3D />
         </Suspense>
       )}
-      <HeroSection />
-      <About />
-      <Works />
-      <ContactSection />
+      <main>
+        <HeroSection />
+        <About />
+        <Works />
+        <ContactSection />
+      </main>
       <Footer />
     </>
   );
